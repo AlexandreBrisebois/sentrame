@@ -151,8 +151,8 @@ func TestNativeJourneyMissingEndAndSummaryExpiry(t *testing.T) {
 	if code != 400 {
 		t.Fatal("expired replay resurrected detail")
 	}
-	day := now.UTC().Truncate(24 * time.Hour)
-	summary := getTraceJSON(t, c, server.URL, "/api/snapshot?from="+url.QueryEscape(day.Format(time.RFC3339Nano))+"&to="+url.QueryEscape(day.Add(24*time.Hour).Format(time.RFC3339Nano)), 200)
+	day := time.Unix(0, model.Journeys[0].Start).UTC().Truncate(24 * time.Hour)
+	summary := getTraceJSON(t, c, server.URL, "/api/snapshot?from="+url.QueryEscape(day.Format(time.RFC3339Nano))+"&to="+url.QueryEscape(day.Add(48*time.Hour).Format(time.RFC3339Nano)), 200)
 	summaryJSON, _ := json.Marshal(summary["summary"])
 	if !strings.Contains(string(summaryJSON), "native-inclusive") || strings.Contains(string(summaryJSON), "synthetic-native-scope") {
 		t.Fatal("protected identity-free native summary unavailable")

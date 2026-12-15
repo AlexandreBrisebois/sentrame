@@ -135,9 +135,7 @@ func TestTimelineExcludesExpiredDetailImmediatelyAndDisclosesBoundedScan(t *test
 	for i := range records {
 		records[i] = Evidence{Source: "client", Name: "bounded", Record: fmt.Sprint(i), Time: now.Add(-time.Second).UnixNano()}
 	}
-	if err := store.Insert(records); err != nil {
-		t.Fatal(err)
-	}
+	seedInBatches(t, store, records)
 	result = timelineRequest(handler, cookie, "?window=1h")
 	if result.Code != 200 {
 		t.Fatal(result.Code)

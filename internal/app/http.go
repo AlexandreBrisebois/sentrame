@@ -330,7 +330,7 @@ func (s *Service) events(w http.ResponseWriter, r *http.Request) {
 	if !ok {
 		return
 	}
-	ticker := time.NewTicker(5 * time.Second)
+	ticker := time.NewTicker(streamRecheck)
 	defer ticker.Stop()
 	for {
 		if _, _, ok := s.authorize(r); !ok {

@@ -18,6 +18,7 @@ import (
 // Real OTLP/HTTP intake and real five-second reset/snapshot reconciliation are
 // deliberately distinct from the high-rate synthetic browser notification test.
 func TestInvestigationActualOTLPFixedBaselineResetAndReplay(t *testing.T) {
+	useShippedStreamRecheck(t)
 	registry, _, server, client := managedFixture(t)
 	app := mustRegister(t, registry, "Actual intake isolation")
 	csrf := loginTest(t, client, server.URL)

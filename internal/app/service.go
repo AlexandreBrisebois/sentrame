@@ -20,6 +20,11 @@ import (
 	"time"
 )
 
+var (
+	passwordCost  = 12
+	streamRecheck = 5 * time.Second
+)
+
 type session struct {
 	CSRF              string
 	Created, Last     time.Time
@@ -53,7 +58,7 @@ func New(s *Store, pass, key, origin string) (*Service, error) {
 	if len(pass) < 12 || key == "" {
 		return nil, fmt.Errorf("passphrase must have 12 characters; telemetry key must be nonempty")
 	}
-	hash, e := bcrypt.GenerateFromPassword([]byte(pass), 12)
+	hash, e := bcrypt.GenerateFromPassword([]byte(pass), passwordCost)
 	if e != nil {
 		return nil, e
 	}

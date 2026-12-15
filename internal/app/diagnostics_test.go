@@ -292,9 +292,7 @@ func TestDiagnosticReadLimitsAndExplicitVisitDeletion(t *testing.T) {
 	for i := range more {
 		more[i] = Evidence{Source: "client", Signal: "logs", Name: "bounded.error", Record: fmt.Sprint("bound-", i), Scope: "bounded-operation", Severity: 17, Time: now.Add(-time.Second).UnixNano(), Attrs: map[string]string{}}
 	}
-	if err := svc.Store.Insert(more); err != nil {
-		t.Fatal(err)
-	}
+	seedInBatches(t, svc.Store, more)
 	response = errorRequest(handler, cookie, "?q=bounded")
 	json.Unmarshal(response.Body.Bytes(), &got)
 	if response.Code != 200 || got.Total != 10000 || len(got.Records) != 100 || !got.Truncated {

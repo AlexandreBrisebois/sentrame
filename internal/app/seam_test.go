@@ -16,6 +16,7 @@ import (
 	"net/http/cookiejar"
 	"net/http/httptest"
 	"path/filepath"
+	"slices"
 	"strings"
 	"testing"
 	"time"
@@ -40,6 +41,14 @@ func fixtureService(t *testing.T) (*Service, *httptest.Server, *http.Client) {
 	c := &http.Client{Jar: jar, Timeout: 10 * time.Second}
 	t.Cleanup(func() { server.Close(); svc.Close(); s.DB.Close() })
 	return svc, server, c
+}
+func seedInBatches(t *testing.T, store *Store, records []Evidence) {
+	t.Helper()
+	for batch := range slices.Chunk(records, 2000) {
+		if err := store.Insert(batch); err != nil {
+			t.Fatal(err)
+		}
+	}
 }
 func loginTest(t *testing.T, c *http.Client, url string) string {
 	t.Helper()
