@@ -3,7 +3,20 @@
 ## MODIFIED Requirements
 
 ### Requirement: Visual occurrence-time selection
-The owner SHALL select historical time ranges using retained-record histogram bars and a shared two-handle selection track. Green SHALL denote only the included interval. Keyboard controls, quick ranges and optional exact UTC inputs SHALL remain available. Histogram context SHALL be independent of graph from/to bounds, use protected bounded reads and disclose units, expiry and partial results. Known identifiers SHALL be available through a compact Find ID action alongside optional advanced exact-time controls; discovering traffic SHALL not require knowing an identifier.
+The owner SHALL select historical time ranges using retained-record histogram bars and a shared two-handle selection track. Discovering traffic SHALL NOT require knowing an identifier.
+
+#### Scenario: Read the histogram and its selection
+- **WHEN** the owner views the histogram while a graph has from or to bounds
+- **THEN** green denotes only the included interval
+- **AND** histogram context is independent of those bounds, uses protected bounded reads and discloses units, expiry and partial results
+
+#### Scenario: Select without dragging
+- **WHEN** the owner selects a time range without a pointer
+- **THEN** keyboard controls, quick ranges and optional exact UTC inputs remain available
+
+#### Scenario: Use a known identifier
+- **WHEN** the owner already knows an identifier
+- **THEN** a compact Find ID action is available alongside optional advanced exact-time controls
 
 #### Scenario: Slice observed traffic
 - **WHEN** the owner drags a range or adjusts a keyboard handle and releases it
@@ -11,13 +24,49 @@ The owner SHALL select historical time ranges using retained-record histogram ba
 
 #### Scenario: Discover a visit without knowing its ID
 - **WHEN** the owner selects a stage and inspects journeys by path, time and outcome
-- **THEN** Follow this visit or operation scopes the graph without typing an identifier, and the X returns to all traffic
+- **THEN** Follow this visit scopes the graph without typing an identifier, and the X returns to all traffic
 
 
 ## ADDED Requirements
 
+### Requirement: Qualified minimal-instrumentation exploration
+The workspace SHALL support goal-free discovery and investigation of safely distinguished, explicitly correlated client navigation from a qualified centralized standard-browser telemetry setup. Custom business events, per-feature tracking calls, known IDs and configured completion goals SHALL NOT be prerequisites. Unsupported context or labels SHALL be explained without fabricating paths.
+
+#### Scenario: Navigation and error without business instrumentation
+- **WHEN** a qualified setup supplies distinct safe navigation labels with session/tab context, including backtracking and a correlated browser error
+- **THEN** the viewer can discover the observed path, select supporting journeys, inspect its ordered occurrences and error evidence, and return without supplying an ID or configuring a business event or completion goal
+- **AND** errors alone do not close the journey or establish business failure
+
+#### Scenario: Received event lacks screen distinction or correlation
+- **WHEN** received browser events lack supported retained screen distinctions or explicit session/tab context
+- **THEN** the workspace identifies the available names and missing distinctions/context, offers received-evidence inspection and explains the supported integration or mapping recovery
+- **AND** it does not recover omitted URLs, infer visits from traces or nearby timestamps, or claim distinguishable screen paths from identical event names
+
+#### Scenario: Supporting telemetry stays out of the navigation path
+- **WHEN** the qualified setup also supplies errors, request spans or informational/performance observations
+- **THEN** its declared collection or goal-free mapping policy selects eligible navigation and retains supported diagnostics separately
+- **AND** resource loading, HTTP success and unrelated log emission do not silently become user actions, goals or persistence claims
+
+### Requirement: Occurrence-focused backward investigation
+The workspace SHALL reuse supported paths-into projections to inspect actual preceding evidence for a selected occurrence or last retained navigation observation. It SHALL preserve target identity, query context, captured boundaries and forward chronology across examples, timeline, trace return and supported references. Selecting an inspection target SHALL NOT configure a goal or hide available recovery.
+
+#### Scenario: Inspect a particular repeat
+- **WHEN** a viewer chooses the second A in a retained A to B to A to C journey as the backward-inspection target
+- **THEN** supporting evidence identifies that second occurrence and its actual preceding path, the timeline focuses it, and return restores the same target and query
+- **AND** later retained C remains reachable without changing captured outcomes or conflating the two A occurrences
+
+#### Scenario: Last observation is not a proven departure
+- **WHEN** a viewer investigates journeys by their last retained eligible navigation observation
+- **THEN** bounded examples identify their active, inactive, explicit-exit, configured-goal or limited-evidence state as supported
+- **AND** missing continuation, truncation, gaps and source/display cutoffs cannot be reported as a proven exit, abandonment, completion or failure
+
+#### Scenario: Error anchor and unavailable target
+- **WHEN** a viewer inspects preceding evidence for a linked diagnostic, or a selected occurrence expires
+- **THEN** supported diagnostic membership and later continuation remain available without inventing a navigation step or causality, and expired targets explain unavailability with safe return to retained context
+
+
 ### Requirement: Typed exact identifier investigation
-The workspace SHALL offer discoverable exact-ID lookup for anonymous session/operation scope, journey and trace IDs. Input SHALL be bounded, type-labeled and scoped to the authorized app/generation and visible query constraints. Displayed usable IDs SHALL offer Copy and the applicable Open or Filter action. Lookup SHALL never use fuzzy matching or broaden authorization.
+The workspace SHALL offer discoverable exact-ID lookup for anonymous client session scope, journey and trace IDs. Input SHALL be bounded, type-labeled and scoped to the authorized app/generation and visible query constraints. Displayed usable IDs SHALL offer Copy and the applicable Open or Filter action. Lookup SHALL never use fuzzy matching or broaden authorization.
 
 #### Scenario: Session ID supplied by the app
 - **WHEN** a viewer copies a supported anonymous session ID and chooses its ID type in Find ID
@@ -72,9 +121,9 @@ Hierarchy SHALL represent uninterrupted observed ordered prefixes with directed 
 - **WHEN** separate journeys supply A to B and X to B to C
 - **THEN** hierarchy cannot imply that a journey followed A to B to C, and selecting an edge opens only its supporting prefix members
 
-#### Scenario: Parallel request projection
-- **WHEN** an API journey supplies uncertain or concurrent request order
-- **THEN** hierarchy identifies display-order uncertainty or concurrency and does not turn an ordering choice into a causal parent/child claim
+#### Scenario: Uncertain client order and overlapping requests
+- **WHEN** client observations lack reliable source ordering or linked client requests overlap
+- **THEN** hierarchy discloses navigation order uncertainty, keeps tabs separate and does not turn supporting request spans into successive navigation steps or causal parent/child claims
 
 ### Requirement: Bounded hierarchy evidence and endings
 Hierarchy SHALL disclose branch/depth/source/display limits, populations, units and versions. Start, configured goal, explicit exit, inactivity, missing continuation and display cutoff SHALL remain distinct. Omitted branches and rare paths SHALL remain reachable through bounded expansion or exact lookup. Grouping SHALL preserve original occurrences and gaps.
