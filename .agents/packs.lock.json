@@ -1,0 +1,51 @@
+{
+  "packs": {
+    "design": {
+      "owned": {
+        ".agents/protected-paths.d/design": "50702fad08b6d650f3686977d662b9c2fc1d3ce683692cfd8dc13fb284e0b53b",
+        ".agents/skills/designer/SKILL.md": "517cb5157243fdb96cdf1b7f1cd6531ceaa896e39a763cebdfbe9003bdd11f50",
+        ".agents/skills/designer/boards.md": "d8f367396f6fad90fbec246fb3443e59ffbbb8ec08245be5510f7e23860ce3cf",
+        ".agents/skills/designer/usability-lens.md": "4f2514dfb092239abe910842623ab72ebc22504f730f7110b873dd3e9cbfba8f",
+        ".agents/skills/designer/visual-system.md": "91b0e98dbc85ffe116e0471a5d867e7c793f75874899f43e2ed5e15107617460",
+        ".agents/skills/review-usability/SKILL.md": "ffec9d93607847dd7ea26898a500885ca4b94d0398165f079a269a448cfe957a",
+        ".github/workflows/design.yml": "2ee2d52b9adbf178a77e4ff37aaf832a379f1b8dae1c850bb52d36f844203a6e",
+        "scripts/design/check_design.py": "0acd0b2c128721d7e28f9ed65ad10be2c44ebf206b813f58b2a829725be5c35b"
+      },
+      "seed": [
+        ".agents/ratchets/raw-colors.json",
+        ".agents/features/design.json",
+        "docs/design/boards/example-journeys.svg",
+        "docs/design/boards/example-suite.svg",
+        "docs/design/copy-rules.json",
+        "docs/design/north-star.md",
+        "docs/design/tokens.json"
+      ],
+      "version": "1.0.0"
+    },
+    "go": {
+      "owned": {
+        ".agents/skills/go/SKILL.md": "a2e6748a25878c25ec1c24d290aba8934e634f61a852c424213032959ebee300"
+      },
+      "seed": [
+        ".agents/ratchets/go-discarded-error.json",
+        ".agents/features/go.json"
+      ],
+      "version": "1.0.0"
+    },
+    "typescript": {
+      "owned": {
+        ".agents/packs/typescript/eslint.recommended.md": "333477878e81ae8a4282a98d6d76a9e420f6722be3f851d3272e820f040f810e",
+        ".agents/packs/typescript/tsconfig.recommended.json": "14c65e9209cd894907fe3af89b084e75a6a7aac575a2c17206b60ad1424d6c9b",
+        ".agents/skills/typescript/SKILL.md": "b7a0a2c165c2a3751cf9d6a5c5c5cbbe7b91a3274b5e1c8eef40ce4a67c6a080"
+      },
+      "seed": [
+        ".agents/ratchets/playwright-wait-for-timeout.json",
+        ".agents/ratchets/ts-export-star.json",
+        ".agents/ratchets/ts-non-null-assertion.json",
+        ".agents/features/typescript.json",
+        ".agents/mutation.d/typescript.json"
+      ],
+      "version": "1.0.0"
+    }
+  }
+}

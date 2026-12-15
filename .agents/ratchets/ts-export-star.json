@@ -1,0 +1,14 @@
+{
+  "baseline": {},
+  "description": "Barrel re-exports (export * from) are choke points every feature edits, and they hide cycles. Import from the owning module.",
+  "exclude": [
+    "**/node_modules/**",
+    "**/generated/**"
+  ],
+  "metric": "pattern",
+  "paths": [
+    "**/*.ts",
+    "**/*.tsx"
+  ],
+  "pattern": "^\\s*export\\s+\\*\\s+(?:as\\s+\\w+\\s+)?from\\b"
+}

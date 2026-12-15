@@ -1,0 +1,9 @@
+{
+  "kind": "shared",
+  "title": "Helper scripts",
+  "summary": "The delivery script tests, as `task test:delivery` runs them.",
+  "paths": ["scripts/*.py"],
+  "checks": {
+    "scripts-test": {"run": "python3 scripts/test_container_smoke.py && python3 scripts/test_local_workspace.py", "timeout": 600}
+  }
+}

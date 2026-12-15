@@ -1,0 +1,14 @@
+{
+  "baseline": {
+    "internal/app/apps_test.go": 1
+  },
+  "description": "A sleep in a test is a race with the scheduler. Wait on a channel, poll a condition with a deadline, or inject a clock.",
+  "exclude": [
+    "**/vendor/**"
+  ],
+  "metric": "pattern",
+  "paths": [
+    "**/*_test.go"
+  ],
+  "pattern": "\\btime\\.Sleep\\("
+}

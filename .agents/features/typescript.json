@@ -1,0 +1,22 @@
+{
+  "kind": "shared",
+  "title": "Web baseline",
+  "summary": "Type check and test the Svelte app with its own npm scripts.",
+  "paths": [
+    "web/src/**",
+    "web/package.json",
+    "web/tsconfig.json",
+    "web/vite.config.ts",
+    "web/index.html"
+  ],
+  "checks": {
+    "web-typecheck": {
+      "run": "npm --prefix web run check",
+      "timeout": 900
+    },
+    "web-test": {
+      "run": "npm --prefix web test",
+      "timeout": 1200
+    }
+  }
+}

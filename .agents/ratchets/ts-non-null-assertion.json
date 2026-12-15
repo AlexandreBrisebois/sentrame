@@ -1,0 +1,27 @@
+{
+  "baseline": {
+    "web/src/coverageDisclosure.test.ts": 9,
+    "web/src/graph.test.ts": 13,
+    "web/src/graph.ts": 31,
+    "web/src/investigation.test.ts": 5,
+    "web/src/investigation.ts": 1,
+    "web/src/investigationNavigation.test.ts": 1,
+    "web/src/invitation.test.ts": 2,
+    "web/src/journeyViews.test.ts": 4,
+    "web/src/pathExploration.test.ts": 13,
+    "web/src/trace.ts": 1,
+    "web/src/viewportRender.test.ts": 28
+  },
+  "description": "Non-null assertions (x!) tell the compiler a value exists without checking. Narrow it, or make the type say it can't be absent.",
+  "exclude": [
+    "**/node_modules/**",
+    "**/*.d.ts",
+    "**/generated/**"
+  ],
+  "metric": "pattern",
+  "paths": [
+    "**/*.ts",
+    "**/*.tsx"
+  ],
+  "pattern": "[\\w\\)\\]]!(?=[.\\[\\);,])"
+}

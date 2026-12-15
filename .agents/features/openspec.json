@@ -1,0 +1,9 @@
+{
+  "kind": "shared",
+  "title": "Specifications",
+  "summary": "Strict validation of canonical specs and active changes.",
+  "paths": ["openspec/**"],
+  "checks": {
+    "openspec": {"run": "python3 scripts/harness/tool.py openspec validate --all --strict --no-interactive", "timeout": 300}
+  }
+}

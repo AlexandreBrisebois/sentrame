@@ -1,0 +1,26 @@
+{
+  "baseline": {
+    "cmd/fixtures/apps.go": 3,
+    "cmd/fixtures/diagnostics.go": 2,
+    "cmd/fixtures/main.go": 2,
+    "cmd/fixtures/standard_otel.go": 4,
+    "cmd/fixtures/workspace.go": 2,
+    "internal/app/http.go": 3,
+    "internal/app/intake.go": 1,
+    "internal/app/lifecycle.go": 3,
+    "internal/app/query.go": 3,
+    "internal/app/registry.go": 1,
+    "internal/app/store.go": 4
+  },
+  "description": "A discarded error is a failure nobody hears about. Handle it or return it.",
+  "exclude": [
+    "**/vendor/**",
+    "**/*_test.go",
+    "**/*.pb.go"
+  ],
+  "metric": "pattern",
+  "paths": [
+    "**/*.go"
+  ],
+  "pattern": "(?:^|[\\s,])_\\s*(?::)?=\\s*err\\b|,\\s*_\\s*:?=\\s*[\\w.]+\\.(?:Open|Create|ReadFile|Marshal|Unmarshal|Atoi|Parse)\\w*\\("
+}

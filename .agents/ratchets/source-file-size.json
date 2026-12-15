@@ -1,0 +1,31 @@
+{
+  "baseline": {
+    "cmd/fixtures/main.go": 690,
+    "internal/app/journey.go": 937,
+    "internal/app/query.go": 736,
+    "internal/app/registry.go": 617,
+    "web/src/Workspace.svelte": 531
+  },
+  "description": "Large source files are swarm choke points: divert new behavior into a focused collaborator instead of growing them.",
+  "exclude": [
+    "**/*.md",
+    "**/*.json",
+    "**/*.lock",
+    "**/generated/**",
+    "**/vendor/**",
+    "**/migrations/**",
+    "**/*.svg",
+    "**/test_*.py",
+    "**/*_test.*",
+    "**/*.test.*",
+    "**/*.spec.*",
+    "**/tests/**",
+    "**/__tests__/**",
+    "**/*Tests.cs"
+  ],
+  "metric": "loc",
+  "over": 500,
+  "paths": [
+    "**"
+  ]
+}
