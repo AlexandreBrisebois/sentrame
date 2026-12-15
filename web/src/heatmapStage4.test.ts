@@ -4,7 +4,7 @@ import {createServer} from 'vite';
 import type {Journey,Model} from './types.ts';
 import {defaultPreferences} from './investigation.ts';
 let server:Awaited<ReturnType<typeof createServer>>,component:any,render:any;
-before(async()=>{server=await createServer({server:{middlewareMode:true},appType:'custom'});component=(await server.ssrLoadModule('/src/InvestigationView.svelte')).default;render=(await server.ssrLoadModule('svelte/server')).render});
+before(async()=>{server=await createServer({server:{middlewareMode:true,hmr:false},appType:'custom'});component=(await server.ssrLoadModule('/src/InvestigationView.svelte')).default;render=(await server.ssrLoadModule('svelte/server')).render});
 after(async()=>{await server?.close()});
 const journey=(id:string,path:string[],extra={})=>({id,scope:id,tab:id,start:'1793390000000000000',lastMapped:'1793390002000000000',end:'0',status:'active',path,steps:path.map((step,i)=>({step,event:step,evidenceId:i,time:String(1793390000000000000n+BigInt(i)*1000000000n),source:'browser'})),evidence:[],warnings:[],partial:false,...extra} as Journey);
 function html(paths:string[][],extra={}){const model={journeys:paths.map((p,i)=>journey('j'+i,p)),nodes:[],edges:[],diagnostics:[],unassigned:[],stats:{},policy:'',warnings:[]} as Model;return render(component,{props:{view:'matrix',model,language:'en',onedge(){},onjourney(){},label:'Live observation',population:'live',...extra}}).body.replace(/<!--.*?-->/gs,'') as string}

@@ -11,6 +11,8 @@
 !web/**
 web/node_modules/
 web/dist/
+web/.stryker-tmp/
+web/reports/
 web/.env*
 **/*.db
 **/*.db-*

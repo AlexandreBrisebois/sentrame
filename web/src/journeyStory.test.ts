@@ -3,7 +3,7 @@ import {strict as assert} from 'node:assert';
 import {createServer} from 'vite';
 import type {Journey,Model,Evidence} from './types.ts';
 let server:Awaited<ReturnType<typeof createServer>>,component:any,render:any;
-before(async()=>{server=await createServer({server:{middlewareMode:true},appType:'custom'});component=(await server.ssrLoadModule('/src/JourneyStory.svelte')).default;render=(await server.ssrLoadModule('svelte/server')).render});
+before(async()=>{server=await createServer({server:{middlewareMode:true,hmr:false},appType:'custom'});component=(await server.ssrLoadModule('/src/JourneyStory.svelte')).default;render=(await server.ssrLoadModule('svelte/server')).render});
 after(async()=>{await server?.close()});
 const origin=1793390000000000000n;
 const journey=(path=['A','B','A']):Journey=>({id:'story-one',scope:'visit',tab:'tab',definition:1,version:'test',mixedVersion:false,start:String(origin-1000000000n),end:'0',lastMapped:String(origin+2000000000n),status:'active',reason:'',path,steps:path.map((step,i)=>({step,event:step,evidenceId:i+1,time:String(origin+BigInt(i)*1000000000n),source:'browser'})),evidence:[],timings:[],warnings:[],partial:false,recovered:false});

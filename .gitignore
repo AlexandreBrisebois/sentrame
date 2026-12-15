@@ -14,3 +14,6 @@ __pycache__/
 /data/
 .task/
 .vite/
+# Stryker mutation testing scratch and reports
+web/.stryker-tmp/
+web/reports/

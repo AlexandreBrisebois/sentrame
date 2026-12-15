@@ -7,7 +7,7 @@ import {translate} from './i18n.ts';
 
 let server:Awaited<ReturnType<typeof createServer>>, component:any, render:any;
 before(async()=>{
- server=await createServer({server:{middlewareMode:true},appType:'custom'});
+ server=await createServer({server:{middlewareMode:true,hmr:false},appType:'custom'});
  component=(await server.ssrLoadModule('/src/JourneyViews.svelte')).default;
  render=(await server.ssrLoadModule('svelte/server')).render;
 });

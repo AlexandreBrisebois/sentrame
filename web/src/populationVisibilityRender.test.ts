@@ -3,7 +3,7 @@ import {strict as assert} from 'node:assert';
 import {createServer} from 'vite';
 import type {Model} from './types.ts';
 let server:Awaited<ReturnType<typeof createServer>>,component:any,render:any;
-before(async()=>{server=await createServer({server:{middlewareMode:true},appType:'custom'});component=(await server.ssrLoadModule('/src/Graph.svelte')).default;render=(await server.ssrLoadModule('svelte/server')).render});
+before(async()=>{server=await createServer({server:{middlewareMode:true,hmr:false},appType:'custom'});component=(await server.ssrLoadModule('/src/Graph.svelte')).default;render=(await server.ssrLoadModule('svelte/server')).render});
 after(async()=>{await server?.close()});
 const empty:Model={journeys:[],nodes:[],edges:[],stats:{},diagnostics:[],unassigned:[],policy:'',warnings:[]};
 const populated:Model={...empty,nodes:['A','B'].map(id=>({id,label:id,occurrences:1,journeys:1,visits:1,stops:0,pending:0,timing:[]})),edges:[{from:'A',to:'B',occurrences:1,journeys:1,visits:1}]};

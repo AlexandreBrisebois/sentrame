@@ -1,7 +1,7 @@
 import {test,before,after} from 'node:test';import {strict as assert} from 'node:assert';import {createServer} from 'vite';import type {Journey,Model} from './types.ts';import {defaultPreferences} from './investigation.ts';
 import {defaultInvestigationState} from './investigationNavigation.ts';
 let server:Awaited<ReturnType<typeof createServer>>,component:any,render:any;
-before(async()=>{server=await createServer({server:{middlewareMode:true},appType:'custom'});component=(await server.ssrLoadModule('/src/InvestigationView.svelte')).default;render=(await server.ssrLoadModule('svelte/server')).render});after(async()=>{await server?.close()});
+before(async()=>{server=await createServer({server:{middlewareMode:true,hmr:false},appType:'custom'});component=(await server.ssrLoadModule('/src/InvestigationView.svelte')).default;render=(await server.ssrLoadModule('svelte/server')).render});after(async()=>{await server?.close()});
 const journey=(path:string[])=>({id:'one',scope:'one',tab:'tab',start:'1793390000000000000',lastMapped:'1793390002000000000',end:'0',status:'active',path,steps:path.map((step,i)=>({step,event:step,evidenceId:i,time:String(1793390000000000000n+BigInt(i)*1000000000n),source:'browser'})),evidence:[],warnings:[],partial:false} as Journey);
 const model=(j:Journey):Model=>({journeys:[j],nodes:[],edges:[],diagnostics:[],unassigned:[],stats:{},policy:'',warnings:[]});
 function html(view:string,path:string[],extra={}){return render(component,{props:{view,model:model(journey(path)),language:'en',onedge(){},onjourney(){},label:'Live observation',population:'live',...extra}}).body.replace(/<!--.*?-->/gs,'') as string}
